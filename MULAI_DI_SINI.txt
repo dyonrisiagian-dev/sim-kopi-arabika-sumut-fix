@@ -1,0 +1,29 @@
+SIPABAMA-SUMUT — MULAI DARI SINI
+
+1. Ekstrak file ZIP ini.
+2. Buat repository baru di https://github.com/new (misalnya: sipabama-sumut).
+3. Masuk ke folder SIPABAMA_SUMUT_PROJECT hasil ekstrak.
+4. Unggah SEMUA ISI folder ke root repository GitHub, termasuk folder .streamlit.
+   File utama yang harus terlihat: app.py, dashboard.py, database.py,
+   requirements.txt, dan sample_data.csv.
+5. Commit perubahan.
+6. Buka https://share.streamlit.io lalu pilih Create app.
+7. Pilih repository yang baru dibuat, branch main, dan file app.py.
+8. Buka Advanced settings > Secrets, lalu masukkan:
+   NEON_DATABASE_URL = "postgresql://USERNAME:PASSWORD@HOST/DBNAME?sslmode=require"
+   Ganti dengan connection string Neon milik kalian. Jangan taruh password di GitHub.
+9. Deploy aplikasi.
+10. Pada sidebar aplikasi pilih Database Neon, pilih tabel/view yang sesuai,
+    klik Muat data dari Neon, lalu petakan kolom kabupaten, kecamatan,
+    produksi, tahun, dan satuannya.
+
+JIKA DATA TERPISAH DI BEBERAPA TABEL:
+Pilih Query SQL khusus. Lihat struktur tabel di sidebar, buat query SELECT
+untuk menggabungkan data kabupaten, kecamatan, dan produksi. Hasil query harus
+memiliki kolom kabupaten, kecamatan, produksi_ton, dan opsional tahun.
+
+UNTUK MENCOBA DESAIN TANPA DATABASE:
+Pilih Data contoh. Data sample_data.csv adalah DATA SIMULASI, bukan data resmi.
+
+JANGAN unggah .streamlit/secrets.toml atau connection string yang berisi password.
+Baca README.md dan NEON_SETUP.md jika membutuhkan penjelasan lebih lanjut.
